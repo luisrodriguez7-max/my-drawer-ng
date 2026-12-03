@@ -1,0 +1,10 @@
+// Import common styles
+@import 'app-common';
+
+// Place any CSS rules you want to apply only on Android here
+.card {
+    background-color: #ffffff;
+    border-radius: 10;
+    padding: 15;
+    margin-bottom: 15;
+}

@@ -1,0 +1,25 @@
+<ActionBar title="Detalle del servicio" class="action-bar">
+  <NavigationButton text="Volver"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+
+    <Label
+      [text]="titulo"
+      class="h2 text-center m-b-20">
+    </Label>
+
+    <Label
+      [text]="descripcion"
+      class="body m-b-20">
+    </Label>
+
+    <Button
+      text="Regresar a servicios"
+      class="btn btn-primary"
+      (tap)="routerBack()">
+    </Button>
+
+  </StackLayout>
+</ScrollView>

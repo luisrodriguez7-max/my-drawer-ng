@@ -1,0 +1,41 @@
+<ActionBar title="Nuestros Servicios" class="action-bar">
+  <NavigationButton
+    text="Menú"
+    android.systemIcon="ic_menu_back"
+    (tap)="onDrawerButtonTap()">
+  </NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+
+    <Label
+      text="Servicios tecnológicos"
+      class="h2 text-center m-b-20">
+    </Label>
+
+    <StackLayout
+      *ngFor="let servicio of servicios"
+      class="card p-15 m-b-15">
+
+      <Label
+        [text]="servicio.nombre"
+        class="h3 m-b-5">
+      </Label>
+
+      <Label
+        [text]="servicio.descripcion"
+        class="body">
+      </Label>
+
+      <Button
+        text="Ver detalles"
+        class="btn btn-primary m-t-10"
+        (tap)="verDetalle(servicio.id)">
+    
+      </Button>
+
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>
