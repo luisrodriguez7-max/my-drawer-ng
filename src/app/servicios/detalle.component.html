@@ -1,25 +1,96 @@
-<ActionBar title="Detalle del servicio" class="action-bar">
+﻿<ActionBar title="Detalle del servicio" class="action-bar">
   <NavigationButton text="Volver"></NavigationButton>
 </ActionBar>
 
-<ScrollView>
-  <StackLayout class="p-20">
+<GridLayout rows="auto,*,auto" class="p-15">
+
+  <StackLayout row="0" class="m-b-10">
 
     <Label
       [text]="titulo"
-      class="h2 text-center m-b-20">
+      class="h2 text-center">
     </Label>
 
     <Label
       [text]="descripcion"
-      class="body m-b-20">
+      class="body text-center m-b-10">
     </Label>
 
-    <Button
-      text="Regresar a servicios"
-      class="btn btn-primary"
-      (tap)="routerBack()">
-    </Button>
+    <Label
+      text="Opiniones de usuarios"
+      class="h3 m-t-10">
+    </Label>
 
   </StackLayout>
-</ScrollView>
+
+  <PullToRefresh
+    row="1"
+    (refresh)="refreshList($event)">
+
+    <ListView
+      [items]="opiniones"
+      separatorColor="transparent">
+
+      <ng-template let-opinion="item" let-i="index">
+
+        <GridLayout
+          columns="65,*,auto"
+          rows="auto,auto"
+          class="card p-10 m-b-10">
+
+          <Image
+            [src]="opinion.imagen"
+            row="0"
+            rowSpan="2"
+            col="0"
+            width="55"
+            height="55"
+            stretch="aspectFit">
+          </Image>
+
+          <Label
+            [text]="opinion.usuario"
+            row="0"
+            col="1"
+            class="h3">
+          </Label>
+
+          <Label
+            [text]="opinion.comentario + '\n' + opinion.fecha"
+            row="1"
+            col="1"
+            class="body">
+          </Label>
+
+          <Button
+            [text]="'👍 ' + opinion.positivos"
+            row="0"
+            col="2"
+            class="btn btn-outline"
+            (tap)="votar(i, 'positivo')">
+          </Button>
+
+          <Button
+            [text]="'👎 ' + opinion.negativos"
+            row="1"
+            col="2"
+            class="btn btn-outline"
+            (tap)="votar(i, 'negativo')">
+          </Button>
+
+        </GridLayout>
+
+      </ng-template>
+
+    </ListView>
+
+  </PullToRefresh>
+
+  <Button
+    row="2"
+    text="Regresar a servicios"
+    class="btn btn-primary m-t-10"
+    (tap)="routerBack()">
+  </Button>
+
+</GridLayout>

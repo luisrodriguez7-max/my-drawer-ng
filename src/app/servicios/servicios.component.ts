@@ -15,6 +15,7 @@ export class ServiciosComponent implements OnInit {
     id: number
     nombre: string
     descripcion: string
+    imagen: string
   }[] = []
 
   mensajePlataforma = ''

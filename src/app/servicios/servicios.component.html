@@ -6,36 +6,48 @@
   </NavigationButton>
 </ActionBar>
 
-<ScrollView>
-  <StackLayout class="p-20">
+<StackLayout class="p-20">
 
-    <Label
-      text="Servicios tecnológicos"
-      class="h2 text-center m-b-20">
-    </Label>
+<Label
+ text="Servicios tecnológicos"
+ class="h2 text-center m-b-20">
+</Label>
 
-    <StackLayout
-      *ngFor="let servicio of servicios"
-      class="card p-15 m-b-15">
+<ListView
+[items]="servicios"
+separatorColor="transparent"
+class="list-group">
 
+<ng-template let-servicio="item">
+  <FlexboxLayout
+    flexDirection="row"
+    alignItems="center"
+    class="card p-15 m-b-15"
+    (tap)="verDetalle(servicio.id)">
+
+    <Image
+      [src]="servicio.imagen"
+      width="90"
+      height="90"
+      stretch="aspectFit"
+      class="m-r-15">
+    </Image>
+
+    <StackLayout flexGrow="1">
       <Label
         [text]="servicio.nombre"
-        class="h3 m-b-5">
+        class="h3">
       </Label>
 
       <Label
         [text]="servicio.descripcion"
         class="body">
       </Label>
-
-      <Button
-        text="Ver detalles"
-        class="btn btn-primary m-t-10"
-        (tap)="verDetalle(servicio.id)">
-    
-      </Button>
-
     </StackLayout>
 
-  </StackLayout>
-</ScrollView>
+  </FlexboxLayout>
+</ng-template>
+
+  </ListView>
+
+</StackLayout>

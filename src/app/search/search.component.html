@@ -1,13 +1,83 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Mi buscador" colSpan="2"></Label>
-
+    <Label class="action-bar-title" text="Buscador de servicios" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf002;"></Label>
-  <Label class="page__content-placeholder" text="<Bienvenido a mi aplicación."></Label>
-</GridLayout>
+<StackLayout class="p-20">
+
+  <Label
+    text="Encuentra tu servicio tecnológico"
+    class="h2 text-center m-b-20">
+  </Label>
+
+  <TextField
+    hint="Escribe al menos 3 caracteres..."
+    [(ngModel)]="termino"
+    name="termino"
+    [appMinLength]="3"
+    (textChange)="buscar()"
+    class="input input-border">
+  </TextField>
+
+  <Label
+    *ngIf="termino.length > 0 && termino.length < 3"
+    text="Debes escribir al menos 3 caracteres"
+    class="text-danger">
+  </Label>
+
+  <ListView [items]="resultados" class="list-group">
+
+    <ng-template let-item="item">
+
+      <FlexboxLayout
+  flexDirection="row"
+  alignItems="center"
+  class="card"
+  (doubleTap)="gestoDetectado()">
+
+        <Label
+          [text]="item.icono"
+          class="fas h2 m-r-15"
+          >
+        </Label>
+
+        <StackLayout flexGrow="1">
+
+          <Label
+            [text]="item.nombre"
+            class="h3">
+          </Label>
+
+          <Label
+            [text]="item.descripcion"
+            class="text-muted">
+          </Label>
+
+          <Label
+            [text]="'Categoría: ' + item.categoria">
+          </Label>
+
+        </StackLayout>
+
+        <Button
+          text="Categoría"
+          (tap)="seleccionarCategoria(item)"
+          class="btn btn-primary">
+        </Button>
+
+        <Button
+          text="Animar"
+          (tap)="animar($event)"
+          class="btn btn-outline">
+        </Button>
+
+      </FlexboxLayout>
+
+    </ng-template>
+
+  </ListView>
+
+</StackLayout>
