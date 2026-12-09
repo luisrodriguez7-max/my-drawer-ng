@@ -1,100 +1,65 @@
-import { Component, OnInit } from '@angular/core'
-import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application, action } from '@nativescript/core'
-import { Toasty } from '@triniwiz/nativescript-toasty'
+import { Component, OnInit } from '@angular/core';
+import { RadSideDrawer } from 'nativescript-ui-sidedrawer';
+import { Application } from '@nativescript/core';
+import { LibrosService, Libro } from '../services/libros.service';
+import { FavoritosSqliteService } from '../services/favoritos-sqlite.service';
+import { LecturaStore } from '../store/lectura.store';
 
 @Component({
   standalone: false,
   selector: 'Search',
-  templateUrl: './search.component.html',
+  templateUrl: './search.component.html'
 })
 export class SearchComponent implements OnInit {
+  termino: string = '';
+  resultados: Libro[] = [];
+  cargando: boolean = false;
+  mensajeError: string = '';
 
-  termino: string = ''
+  constructor(
+    private librosService: LibrosService,
+    private favoritosService: FavoritosSqliteService,
+    private lecturaStore: LecturaStore
+  ) {}
 
-  servicios = [
-    {
-      nombre: 'Desarrollo de software',
-      descripcion: 'Creación de aplicaciones y sistemas',
-      icono: '\uf121',
-      categoria: 'General'
-    },
-    {
-      nombre: 'Ciberseguridad',
-      descripcion: 'Protección de sistemas y redes',
-      icono: '\uf21b',
-      categoria: 'General'
-    },
-    {
-      nombre: 'Bases de datos',
-      descripcion: 'Administración y gestión de datos',
-      icono: '\uf1c0',
-      categoria: 'General'
-    },
-    {
-      nombre: 'Redes informáticas',
-      descripcion: 'Configuración y mantenimiento de redes',
-      icono: '\uf1eb',
-      categoria: 'General'
-    }
-  ]
-
-  resultados = [...this.servicios]
-
-  constructor() {}
-
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.buscar();
+  }
 
   buscar(): void {
-    const texto = this.termino.toLowerCase().trim()
+    this.cargando = true;
+    this.mensajeError = '';
 
-    this.resultados = this.servicios.filter(servicio =>
-      servicio.nombre.toLowerCase().includes(texto) ||
-      servicio.descripcion.toLowerCase().includes(texto)
-    )
+    this.librosService.buscarLibros(this.termino).subscribe({
+      next: (libros) => {
+        this.resultados = libros;
+        this.cargando = false;
+      },
+      error: (error) => {
+        console.error('Error al consultar libros:', error);
+        this.mensajeError = 'No se pudieron cargar los libros.';
+        this.resultados = [];
+        this.cargando = false;
+      }
+    });
   }
 
-  async seleccionarCategoria(item: any): Promise<void> {
-
-    const opcion = await action({
-      title: 'Seleccionar categoría',
-      message: 'Elige una categoría para este servicio',
-      cancelButtonText: 'Cancelar',
-      actions: ['General', 'Profesional', 'Especializado']
-    })
-
-    if (opcion) {
-      item.categoria = opcion
-      this.resultados = [...this.resultados]
-      this.mostrarToast()
+  async agregarFavorito(libro: Libro): Promise<void> {
+    try {
+      await this.favoritosService.agregarFavorito(libro);
+      alert('Libro agregado a favoritos.');
+    } catch (error) {
+      console.error('Error al guardar favorito:', error);
+      alert('No se pudo guardar el favorito.');
     }
   }
 
-  mostrarToast(): void {
-    new Toasty({
-      text: 'Servicio actualizado correctamente'
-    }).show()
-  }
-
-  gestoDetectado(): void {
-    new Toasty({
-      text: '¡Doble toque detectado!'
-    }).show()
-  }
-
-  animar(args: any): void {
-    const boton = args.object
-
-    boton.animate({
-      rotate: 360,
-      duration: 700
-    }).then(() => {
-      boton.rotate = 0
-    })
+  leerAhora(libro: Libro): void {
+    this.lecturaStore.leerAhora(libro);
   }
 
   onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.showDrawer()
+    const sideDrawer = Application.getRootView() as RadSideDrawer;
+    sideDrawer.showDrawer();
   }
 }

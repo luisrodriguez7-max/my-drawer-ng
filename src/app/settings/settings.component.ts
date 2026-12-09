@@ -1,23 +1,35 @@
-import { Component, OnInit } from '@angular/core'
-import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+import { Component, OnInit } from '@angular/core';
+import { ApplicationSettings } from '@nativescript/core';
+import { RadSideDrawer } from 'nativescript-ui-sidedrawer';
+import { Application } from '@nativescript/core';
 
 @Component({
   standalone: false,
   selector: 'Settings',
-  templateUrl: './settings.component.html',
+  templateUrl: './settings.component.html'
 })
 export class SettingsComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+
+  nombre: string = '';
 
   ngOnInit(): void {
-    // Init your component properties here.
+    this.nombre = ApplicationSettings.getString('nombreUsuario', 'User Name');
+  }
+
+  guardarNombre(): void {
+    const nombreLimpio = this.nombre.trim();
+
+    if (nombreLimpio.length > 0) {
+      ApplicationSettings.setString('nombreUsuario', nombreLimpio);
+      this.nombre = nombreLimpio;
+      alert('Nombre guardado correctamente.');
+    } else {
+      alert('Escribe un nombre válido.');
+    }
   }
 
   onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
-    sideDrawer.showDrawer()
+    const sideDrawer = Application.getRootView() as RadSideDrawer;
+    sideDrawer.showDrawer();
   }
 }

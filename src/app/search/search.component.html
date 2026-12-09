@@ -1,83 +1,80 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Buscador de servicios" colSpan="2"></Label>
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
-</ActionBar>
+\<ActionBar title="Buscador de libros">     \<NavigationButton         text="Menú"         android.systemIcon="ic_menu"         (tap)="onDrawerButtonTap()">     \</NavigationButton> \</ActionBar>
 
-<StackLayout class="p-20">
+\<StackLayout class="page" padding="15">     \<Label         text="Consulta nuestro catálogo de libros"         class="h2"         textWrap="true">     \</Label>
 
-  <Label
-    text="Encuentra tu servicio tecnológico"
-    class="h2 text-center m-b-20">
-  </Label>
-
-  <TextField
-    hint="Escribe al menos 3 caracteres..."
+```
+<TextField
+    hint="Buscar por título, autor o descripción..."
     [(ngModel)]="termino"
-    name="termino"
-    [appMinLength]="3"
-    (textChange)="buscar()"
-    class="input input-border">
-  </TextField>
+    autocorrect="false">
+</TextField>
 
-  <Label
-    *ngIf="termino.length > 0 && termino.length < 3"
-    text="Debes escribir al menos 3 caracteres"
-    class="text-danger">
-  </Label>
+<Button
+    text="Buscar"
+    class="-primary"
+    (tap)="buscar()">
+</Button>
 
-  <ListView [items]="resultados" class="list-group">
+<ActivityIndicator
+    [busy]="cargando"
+    [visibility]="cargando ? 'visible' : 'collapsed'">
+</ActivityIndicator>
 
-    <ng-template let-item="item">
+<Label
+    *ngIf="mensajeError"
+    [text]="mensajeError"
+    color="red"
+    textWrap="true">
+</Label>
 
-      <FlexboxLayout
-  flexDirection="row"
-  alignItems="center"
-  class="card"
-  (doubleTap)="gestoDetectado()">
+<Label
+    *ngIf="!cargando && !mensajeError && resultados.length === 0"
+    text="No se encontraron libros."
+    textWrap="true">
+</Label>
 
-        <Label
-          [text]="item.icono"
-          class="fas h2 m-r-15"
-          >
-        </Label>
+<ListView [items]="resultados" height="100%" separatorColor="#dddddd">
+    <ng-template let-libro="item">
+        <FlexboxLayout
+            flexDirection="column"
+            padding="12"
+            marginBottom="8"
+            backgroundColor="#ffffff">
 
-        <StackLayout flexGrow="1">
+            <Label
+                [text]="libro.titulo"
+                fontSize="18"
+                fontWeight="bold"
+                textWrap="true">
+            </Label>
 
-          <Label
-            [text]="item.nombre"
-            class="h3">
-          </Label>
+            <Label
+                [text]="'Autor: ' + libro.autor"
+                fontSize="14"
+                color="#555555"
+                textWrap="true">
+            </Label>
 
-          <Label
-            [text]="item.descripcion"
-            class="text-muted">
-          </Label>
+            <Label
+                [text]="libro.descripcion"
+                fontSize="14"
+                textWrap="true">
+            </Label>
 
-          <Label
-            [text]="'Categoría: ' + item.categoria">
-          </Label>
+            <Button
+                text="♥ Agregar a favoritos"
+                class="-primary"
+                (tap)="agregarFavorito(libro)">
+            </Button>
 
-        </StackLayout>
-
-        <Button
-          text="Categoría"
-          (tap)="seleccionarCategoria(item)"
-          class="btn btn-primary">
-        </Button>
-
-        <Button
-          text="Animar"
-          (tap)="animar($event)"
-          class="btn btn-outline">
-        </Button>
-
-      </FlexboxLayout>
-
+            <Button
+                text="Leer ahora"
+                class="-primary"
+                (tap)="leerAhora(libro)">
+            </Button>
+        </FlexboxLayout>
     </ng-template>
+</ListView>
+```
 
-  </ListView>
-
-</StackLayout>
+\</StackLayout>

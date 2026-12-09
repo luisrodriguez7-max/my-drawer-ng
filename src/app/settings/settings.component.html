@@ -1,13 +1,33 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
+<ActionBar title="Configuración">
+    <NavigationButton
+        text="Menú"
+        android.systemIcon="ic_menu"
+        (tap)="onDrawerButtonTap()">
+    </NavigationButton>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout padding="20">
+
+    <Label
+        text="Configuración de usuario"
+        class="h2"
+        textWrap="true">
+    </Label>
+
+    <Label
+        text="Nombre de usuario:"
+        marginTop="20">
+    </Label>
+
+    <TextField
+        hint="Escribe tu nombre"
+        [(ngModel)]="nombre">
+    </TextField>
+
+    <Button
+        text="Guardar nombre"
+        class="-primary"
+        (tap)="guardarNombre()">
+    </Button>
+
+</StackLayout>

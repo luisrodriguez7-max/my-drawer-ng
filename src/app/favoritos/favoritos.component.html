@@ -1,0 +1,77 @@
+<ActionBar title="Mis favoritos">
+    <NavigationButton
+        text="Menú"
+        android.systemIcon="ic_menu"
+        (tap)="onDrawerButtonTap()">
+    </NavigationButton>
+</ActionBar>
+
+<StackLayout padding="15">
+
+    <Label
+        text="Mis libros favoritos"
+        class="h2"
+        textWrap="true">
+    </Label>
+
+    <ActivityIndicator
+        [busy]="cargando"
+        [visibility]="cargando ? 'visible' : 'collapsed'">
+    </ActivityIndicator>
+
+    <Label
+        *ngIf="!cargando && favoritos.length === 0"
+        text="Todavía no tienes libros favoritos. Agrégalos desde el buscador."
+        textWrap="true"
+        textAlignment="center"
+        marginTop="20">
+    </Label>
+
+    <ListView
+        [items]="favoritos"
+        height="100%"
+        separatorColor="#dddddd">
+
+        <ng-template let-libro="item">
+
+            <FlexboxLayout
+                flexDirection="column"
+                padding="12"
+                marginBottom="8"
+                backgroundColor="#ffffff">
+
+                <Label
+                    [text]="libro.titulo"
+                    fontSize="18"
+                    fontWeight="bold"
+                    textWrap="true">
+                </Label>
+
+                <Label
+                    [text]="'Autor: ' + libro.autor"
+                    textWrap="true">
+                </Label>
+
+                <Label
+                    [text]="libro.descripcion"
+                    textWrap="true">
+                </Label>
+
+                <Button
+                    text="Leer ahora"
+                    class="-primary"
+                    (tap)="leerAhora(libro)">
+                </Button>
+
+                <Button
+                    text="Eliminar de favoritos"
+                    class="-outline"
+                    (tap)="eliminarFavorito(libro.id)">
+                </Button>
+
+            </FlexboxLayout>
+
+        </ng-template>
+    </ListView>
+
+</StackLayout>

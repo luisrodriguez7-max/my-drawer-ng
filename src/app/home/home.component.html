@@ -1,13 +1,71 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
+<ActionBar title="Mi biblioteca">
+    <NavigationButton
+        text="Menú"
+        android.systemIcon="ic_menu"
+        (tap)="onDrawerButtonTap()">
+    </NavigationButton>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout padding="15">
+
+    <Label
+        text="¡Bienvenido a tu biblioteca!"
+        class="h2"
+        textWrap="true">
+    </Label>
+
+    <Label
+        text="Libros que estás leyendo"
+        fontSize="18"
+        fontWeight="bold"
+        marginTop="15">
+    </Label>
+
+    <Label
+        *ngIf="librosLeidos.length === 0"
+        text="Todavía no has comenzado a leer ningún libro. Entra al buscador y pulsa Leer ahora."
+        textWrap="true"
+        marginTop="15">
+    </Label>
+
+    <ListView
+        [items]="librosLeidos"
+        height="100%"
+        separatorColor="#dddddd">
+
+        <ng-template let-libro="item">
+            <FlexboxLayout
+                flexDirection="column"
+                padding="12"
+                marginBottom="8"
+                backgroundColor="#ffffff">
+
+                <Label
+                    [text]="libro.titulo"
+                    fontSize="18"
+                    fontWeight="bold"
+                    textWrap="true">
+                </Label>
+
+                <Label
+                    [text]="'Autor: ' + libro.autor"
+                    textWrap="true">
+                </Label>
+
+                <Label
+                    [text]="libro.descripcion"
+                    textWrap="true">
+                </Label>
+
+                <Label
+                    text="✓ Marcado para leer"
+                    color="green"
+                    marginTop="5">
+                </Label>
+
+            </FlexboxLayout>
+        </ng-template>
+
+    </ListView>
+
+</StackLayout>
