@@ -2,6 +2,7 @@ import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { NativeScriptModule } from '@nativescript/angular';
 import { NativeScriptUISideDrawerModule } from 'nativescript-ui-sidedrawer/angular';
+import { GoogleMapsModule } from '@nativescript/google-maps/angular';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -12,7 +13,8 @@ import { AppComponent } from './app.component';
     AppRoutingModule,
     NativeScriptModule,
     NativeScriptUISideDrawerModule,
-    HttpClientModule
+    HttpClientModule,
+    GoogleMapsModule
   ],
   declarations: [AppComponent],
   schemas: [NO_ERRORS_SCHEMA],

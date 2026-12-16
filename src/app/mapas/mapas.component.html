@@ -1,0 +1,18 @@
+<ActionBar title="Google Maps">
+    <NavigationButton
+        text="Menú"
+        android.systemIcon="ic_menu">
+    </NavigationButton>
+</ActionBar>
+
+<GridLayout rows="*">
+
+    <MapView
+        row="0"
+        [lat]="lat"
+        [lng]="lng"
+        [zoom]="zoom"
+        (ready)="onMapReady($event)">
+    </MapView>
+
+</GridLayout>

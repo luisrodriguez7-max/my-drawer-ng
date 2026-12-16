@@ -32,3 +32,6 @@ errores.txt
 icono-servicios.png
 iconos-originales/
 respaldo-iconos/
+
+# Credenciales locales de Android
+App_Resources/Android/src/google-services.json

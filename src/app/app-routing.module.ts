@@ -17,7 +17,11 @@ const routes: Routes = [
 
   { path: 'servicios', loadChildren: () => import('~/app/servicios/servicios.module').then(m => m.ServiciosModule) },
 
-  { path: 'favoritos', loadChildren: () => import('~/app/favoritos/favoritos.module').then(m => m.FavoritosModule) }
+  { path: 'favoritos', loadChildren: () => import('~/app/favoritos/favoritos.module').then(m => m.FavoritosModule) },
+
+  { path: 'funciones-nativas', loadChildren: () => import('~/app/funciones-nativas/funciones-nativas.module').then(m => m.FuncionesNativasModule) },
+
+  { path: 'mapas', loadChildren: () => import('~/app/mapas/mapas.module').then(m => m.MapasModule) },
 ];
 
 @NgModule({

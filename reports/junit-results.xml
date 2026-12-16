@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<testsuite name="Edge 159.0.0.0 (Windows 10)" package="NativeScript Redux Jasmine Tests" timestamp="2026-12-16T19:54:12" id="0" hostname="LAPTOP-R7ERALSN" tests="6" errors="0" failures="0" time="0.004">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"/>
+  </properties>
+  <testcase name="Pruebas del reducer de LecturaStore debe quitar un libro de favoritos" time="0.003" classname=".Pruebas del reducer de LecturaStore"/>
+  <testcase name="Pruebas del reducer de LecturaStore debe quitar un libro de la lista de leídos" time="0.001" classname=".Pruebas del reducer de LecturaStore"/>
+  <testcase name="Pruebas del reducer de LecturaStore debe agregar un libro a favoritos" time="0" classname=".Pruebas del reducer de LecturaStore"/>
+  <testcase name="Pruebas del reducer de LecturaStore debe agregar un libro a la lista de leídos" time="0" classname=".Pruebas del reducer de LecturaStore"/>
+  <testcase name="Pruebas del reducer de LecturaStore no debe agregar dos veces el mismo libro a leídos" time="0" classname=".Pruebas del reducer de LecturaStore"/>
+  <testcase name="Pruebas del reducer de LecturaStore no debe agregar dos veces el mismo favorito" time="0" classname=".Pruebas del reducer de LecturaStore"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

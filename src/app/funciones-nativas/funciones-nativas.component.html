@@ -1,0 +1,102 @@
+<ActionBar title="Funciones nativas">
+    <NavigationButton
+        text="Menú"
+        android.systemIcon="ic_menu"
+        (tap)="onDrawerButtonTap()">
+    </NavigationButton>
+</ActionBar>
+
+<ScrollView>
+    <StackLayout padding="15">
+
+        <Label
+            text="Firebase y notificaciones"
+            class="h2"
+            textWrap="true">
+        </Label>
+
+        <Label
+            [text]="mensajeEstado"
+            marginTop="15"
+            textWrap="true">
+        </Label>
+
+        <Button
+            text="Obtener token FCM"
+            (tap)="obtenerToken()"
+            marginTop="15">
+        </Button>
+
+        <Label
+            text="Token del dispositivo:"
+            fontWeight="bold"
+            marginTop="15">
+        </Label>
+
+        <TextView
+            [text]="tokenFCM"
+            editable="false"
+            height="100"
+            textWrap="true">
+        </TextView>
+
+        <StackLayout class="hr" marginTop="20"></StackLayout>
+
+        <Label
+            text="Social Share"
+            class="h2"
+            marginTop="15">
+        </Label>
+
+        <Button
+            text="Compartir mensaje"
+            (tap)="compartirTexto()"
+            marginTop="10">
+        </Button>
+
+        <StackLayout class="hr" marginTop="20"></StackLayout>
+
+        <Label
+            text="Cámara"
+            class="h2"
+            marginTop="15">
+        </Label>
+
+        <Button
+            text="Tomar fotografía"
+            (tap)="tomarFotografia()"
+            marginTop="10">
+        </Button>
+
+        <Label
+            [text]="mensajeCamara"
+            marginTop="10"
+            textWrap="true">
+        </Label>
+
+        <Image
+            [src]="fotoCapturada"
+            stretch="aspectFit"
+            height="250"
+            marginTop="10">
+        </Image>
+
+        <Button
+            text="Compartir fotografía"
+            [isEnabled]="!!imagenParaCompartir"
+            (tap)="compartirFotografia()"
+            marginTop="10">
+        </Button>
+
+        <StackLayout class="hr" marginTop="20"></StackLayout>
+
+        <Label
+            text="Google Maps"
+            class="h2"
+            marginTop="15">
+        </Label>
+
+        <!-- Mapa desactivado temporalmente para realizar una prueba -->
+
+    </StackLayout>
+</ScrollView>

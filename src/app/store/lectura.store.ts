@@ -58,9 +58,11 @@ export const {
   quitarFavorito
 } = lecturaSlice.actions;
 
+export const lecturaReducer = lecturaSlice.reducer;
+
 const reduxStore = configureStore({
   reducer: {
-    lectura: lecturaSlice.reducer
+    lectura: lecturaReducer
   }
 });
 

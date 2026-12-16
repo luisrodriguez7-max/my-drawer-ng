@@ -52,6 +52,21 @@
           <Label col="1" text="Favoritos" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/funciones-nativas')"
+          (tap)="onNavItemTap('/funciones-nativas')">
+          <Label col="0" text="&#xf085;" class="nt-icon fas"></Label>
+          <Label col="1" text="Funciones nativas" class="p-r-10"></Label>
+        </GridLayout>
+
+        <!-- Google Maps -->
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/mapas')"
+          (tap)="onNavItemTap('/mapas')">
+          <Label col="0" text="&#xf279;" class="nt-icon fas"></Label>
+          <Label col="1" text="Google Maps" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout columns="auto, *" class="nt-drawer__list-item"
