@@ -44,9 +44,11 @@
     "karma-junit-reporter": "^2.0.1",
     "karma-webpack": "^5.0.1",
     "tsx": "^4.23.16",
-    "typescript": "~6.0.0"
+    "typescript": "~6.0.0",
+    "webdriverio": "^10.2.0"
   },
   "scripts": {
-    "test": "karma start karma.conf.js"
+    "test": "karma start karma.conf.js",
+    "e2e": "node tests/appium/appium.test.js"
   }
 }

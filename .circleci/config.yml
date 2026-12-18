@@ -1,0 +1,32 @@
+﻿version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/node:26.14
+
+    working_directory: ~/my-drawer-ng
+
+    steps:
+      - checkout
+
+      - run:
+          name: Instalar dependencias
+          command: npm ci
+
+      - run:
+          name: Verificar sintaxis de la prueba Appium
+          command: node --check tests/appium/appium.test.js
+
+      - run:
+          name: Verificar scripts del proyecto
+          command: npm pkg get scripts
+
+      - run:
+          name: Revisar formato de cambios
+          command: git diff --check
+
+workflows:
+  nativescript-workflow:
+    jobs:
+      - build
